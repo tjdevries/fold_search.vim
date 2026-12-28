@@ -1,0 +1,20 @@
+Given (Buffer with a match near the top):
+  alpha
+  needle
+  gamma
+  delta
+  epsilon
+  zeta
+  eta
+  theta
+
+Execute (Context larger than line number does not fold matching lines):
+  let b:foldsearch = {'context': 3}
+  let @/ = 'needle'
+  setlocal foldmethod=expr foldexpr=fold_search#default_fold_expr()
+  AssertEqual 0, foldlevel(1)
+  AssertEqual 0, foldlevel(2)
+  AssertEqual 0, foldlevel(3)
+  AssertEqual 0, foldlevel(5)
+  AssertEqual 1, foldlevel(6)
+  AssertEqual 1, foldlevel(8)
