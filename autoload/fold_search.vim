@@ -75,9 +75,9 @@ function! fold_search#toggle_search(opts) abort
 endfunction
 
 function! fold_search#default_fold_expr() abort " {{{
-    " Allow one line of context before and after...
-    let startline = v:lnum > 1         ? v:lnum - b:foldsearch.context : v:lnum
-    let endline   = v:lnum < line('$') ? v:lnum + b:foldsearch.context : v:lnum
+    " Allow context lines before and after, clamped to valid 1-based buffer lines...
+    let startline = max([1, v:lnum - b:foldsearch.context])
+    let endline   = min([line('$'), v:lnum + b:foldsearch.context])
     let context = getline(startline, endline)
 
     " Simulate smartcase matching...
